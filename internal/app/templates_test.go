@@ -280,3 +280,38 @@ func TestLoginPageLoadsTypeScale(t *testing.T) {
 		t.Error("halaman login belum memuat type-scale.css")
 	}
 }
+
+func TestDashboardEmeraldLayoutElements(t *testing.T) {
+	s := testServer(t)
+	page := dashboardPage{
+		User: adminUser{Username: "Admin Desa", Role: "Administrator"},
+		Page: 1, Pages: 10, Total: 48, RequestCount: 48, Menunggu: 8,
+		Requests: []domain.Permohonan{
+			{ID: "req-1", Kode: "SB-2026-048", JenisKode: "SK", JenisNama: "Surat Keterangan", Ringkasan: "Permohonan surat keterangan domisili", Status: domain.Menunggu},
+		},
+	}
+	rec := httptest.NewRecorder()
+	s.render(rec, "dashboard.html", page)
+	body := rec.Body.String()
+	for _, want := range []string{
+		`class="admin-page dashboard-page dashboard-emerald"`,
+		`/static/dashboard-emerald.css`,
+		`/static/img/pinggiran-gajah.png`,
+		`/static/img/bawahan-siger-baru.png`,
+		`/static/img/network-home-surat.svg`,
+		`class="queue-focus"`,
+		`permohonan menunggu ditinjau`,
+		`data-nav-toggle`,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("dashboard.html tidak memuat %q", want)
+		}
+	}
+	for _, unwanted := range []string{
+		`/static/img/siger-lampung.png`,
+	} {
+		if strings.Contains(body, unwanted) {
+			t.Errorf("dashboard.html tidak seharusnya memuat %q", unwanted)
+		}
+	}
+}

@@ -71,3 +71,35 @@ func TestStaticHandlerRejectsListingsAndBadPaths(t *testing.T) {
 		}
 	}
 }
+
+func TestStaticHandlerServesEmeraldDashboardAssets(t *testing.T) {
+	h := staticTestHandler(t)
+	assets := []struct {
+		path        string
+		contentType string
+	}{
+		{"/static/dashboard-emerald.css", "text/css"},
+		{"/static/img/siger-lampung.png", "image/png"},
+		{"/static/img/ornamen-bawah-siger.png", "image/png"},
+		{"/static/img/seamless-ethnic.png", "image/png"},
+		{"/static/img/bawahan-siger-baru.png", "image/png"},
+		{"/static/img/pinggiran-gajah.png", "image/png"},
+		{"/static/img/chat-whatsapp.png", "image/png"},
+		{"/static/img/envelope-surat.png", "image/png"},
+		{"/static/img/network-home-surat.svg", "image/svg+xml"},
+	}
+	for _, item := range assets {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, item.path, nil))
+		if rec.Code != http.StatusOK {
+			t.Errorf("GET %s = %d, want 200", item.path, rec.Code)
+			continue
+		}
+		if got := rec.Header().Get("Content-Type"); !strings.HasPrefix(got, item.contentType) {
+			t.Errorf("GET %s Content-Type = %q, want prefix %q", item.path, got, item.contentType)
+		}
+		if rec.Body.Len() == 0 {
+			t.Errorf("GET %s returned empty body", item.path)
+		}
+	}
+}
