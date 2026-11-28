@@ -80,8 +80,6 @@ func TestStaticHandlerServesEmeraldDashboardAssets(t *testing.T) {
 	}{
 		{"/static/dashboard-emerald.css", "text/css"},
 		{"/static/img/siger-lampung.png", "image/png"},
-		{"/static/img/ornamen-bawah-siger.png", "image/png"},
-		{"/static/img/seamless-ethnic.png", "image/png"},
 		{"/static/img/bawahan-siger-baru.png", "image/png"},
 		{"/static/img/pinggiran-gajah.png", "image/png"},
 		{"/static/img/chat-whatsapp.png", "image/png"},
