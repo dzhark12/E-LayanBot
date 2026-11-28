@@ -10,3 +10,32 @@ if (dashboard) {
     } catch {}
   }, 10000);
 }
+
+const sidebar = document.querySelector("[data-sidebar]");
+const navToggle = document.querySelector("[data-nav-toggle]");
+if (sidebar && navToggle) {
+  const setOpen = (open) => {
+    sidebar.classList.toggle("nav-open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  };
+  navToggle.addEventListener("click", () => {
+    setOpen(!sidebar.classList.contains("nav-open"));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && sidebar.classList.contains("nav-open")) {
+      setOpen(false);
+      navToggle.focus();
+    }
+  });
+}
+
+const searchInput = document.querySelector(".dashboard-emerald .search-form input[type='search']");
+if (searchInput && searchInput.form) {
+  const hadQuery = searchInput.value.trim() !== "";
+  searchInput.addEventListener("search", () => {
+    if (hadQuery && searchInput.value.trim() === "") {
+      searchInput.form.submit();
+    }
+  });
+}
