@@ -410,6 +410,7 @@
 .login-emerald .login-brand-content {
   position: relative;
   z-index: 2;
+  padding-top: 36px;
 }
 
 .login-emerald .login-ornament {
