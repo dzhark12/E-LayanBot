@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .dashboard-page .filter-tabs a.selected .filter-indicator {
+    view-transition-name: dashboard-filter-indicator;
+  }
+
+  ::view-transition-group(dashboard-filter-indicator) {
+    animation-duration: 220ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::view-transition-old(root) {
+    display: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

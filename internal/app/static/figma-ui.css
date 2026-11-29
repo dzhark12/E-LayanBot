@@ -55,7 +55,7 @@
 .dashboard-page .search-form .button{flex:none;min-width:62px}
 .dashboard-page .filter-tabs{display:flex;gap:24px;min-height:50px;align-items:stretch;overflow-x:auto;padding:0 24px;background:#fff;border-top:1px solid var(--figma-border);border-bottom:1px solid var(--figma-border);scrollbar-width:thin}
 .dashboard-page .filter-tabs a{display:inline-flex;align-items:center;gap:8px;padding:13px 0 12px;font-size:12px;line-height:20px;font-weight:500;color:#4b5563}
-.dashboard-page .filter-tabs a.selected,.dashboard-page .filter-tabs a:hover{color:#1e5b3a;font-weight:700}
+.dashboard-page .filter-tabs a.selected,.dashboard-page .filter-tabs a:hover{color:#1e5b3a}
 .dashboard-page .filter-tabs a.selected:after{height:2px;background:#1e5b3a}
 .admin-page .tab-count{display:inline-grid;min-width:20px;height:20px;padding:0 5px;place-items:center;border-radius:999px;background:#f3f4f6;color:#667085;font-size:11px;font-weight:650}
 .admin-page .selected>.tab-count{background:#e8f3ee;color:#176442}
@@ -113,8 +113,7 @@
 .dashboard-page .stats-disclosure summary:focus-visible{outline:3px solid #d9eadf;outline-offset:2px}
 .dashboard-page .stats-disclosure summary::-webkit-details-marker{display:none}
 .dashboard-page .stats-disclosure .stats-grid{text-align:left;margin:12px 0 20px;gap:12px}
-.dashboard-page .stats-disclosure .stat-card{justify-content:space-between;min-height:108px;padding:18px 20px;border-radius:12px;color:var(--ink);text-align:left;text-decoration:none;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
-.dashboard-page .stats-disclosure .stat-card:hover{border-color:#afc8b8;box-shadow:0 8px 18px rgba(23,86,60,.08);transform:translateY(-1px)}
+.dashboard-page .stats-disclosure .stat-card{justify-content:space-between;min-height:108px;padding:18px 20px;border-radius:12px;color:var(--ink);text-align:left;text-decoration:none}
 .dashboard-page .stats-disclosure .stat-card:focus-visible{outline:3px solid #d9eadf;outline-offset:2px}
 .dashboard-page .stats-disclosure .stat-card p{margin:0;color:#526158;font-size:12px;font-weight:600}
 .dashboard-page .stats-disclosure .stat-card strong{margin:2px 0;color:#183f2d;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
@@ -236,7 +235,6 @@
 .settings-page .panel-heading .table-search{width:255px}
 .settings-page .panel-heading .add-faq{color:#17563c;background:#fff;white-space:nowrap}
 .settings-page .empty-filter{padding:24px;text-align:center;color:#667085}
-.settings-page .workspace-view{scroll-margin-top:24px}
 .settings-page .workspace-view+.workspace-view{margin-top:48px}
 .settings-ui-ready .workspace-view+.workspace-view{margin-top:0}
 

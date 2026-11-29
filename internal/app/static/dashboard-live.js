@@ -11,6 +11,28 @@ if (dashboard) {
   }, 10000);
 }
 
+const statsDisclosure = document.querySelector(".stats-disclosure");
+if (statsDisclosure) {
+  const storageKey = "e-layan-dashboard-stats-open";
+  const saveState = (isOpen) => {
+    try {
+      localStorage.setItem(storageKey, isOpen ? "open" : "closed");
+    } catch {}
+  };
+
+  try {
+    const savedState = localStorage.getItem(storageKey);
+    if (savedState === "open") statsDisclosure.open = true;
+    if (savedState === "closed") statsDisclosure.open = false;
+  } catch {}
+
+  statsDisclosure.querySelector("summary")?.addEventListener("click", () => {
+    saveState(!statsDisclosure.open);
+  });
+  statsDisclosure.addEventListener("toggle", () => saveState(statsDisclosure.open));
+  window.addEventListener("pagehide", () => saveState(statsDisclosure.open));
+}
+
 const sidebar = document.querySelector("[data-sidebar]");
 const navToggle = document.querySelector("[data-nav-toggle]");
 if (sidebar && navToggle) {

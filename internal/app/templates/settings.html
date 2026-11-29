@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data layanan · E-LAYAN Desa Sabah Balau</title>
+  <script src="/static/settings-scroll.js"></script>
   <link rel="stylesheet" href="/static/app.css">
   <link rel="stylesheet" href="/static/settings.css">
   <link rel="stylesheet" href="/static/figma-ui.css">
@@ -28,8 +29,8 @@
         <p class="nav-label">Menu utama</p>
         <nav aria-label="Menu utama">
           <a class="nav-link" href="/"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#file"/></svg> Permohonan</a>
-          <a class="nav-link" data-workspace-link="letters" href="/settings#letters"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#sliders"/></svg> Data layanan</a>
-          <a class="nav-link" data-workspace-link="faq" href="/settings#faq"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#bot"/></svg> FAQ bot</a>
+          <a class="nav-link" data-workspace-link="letters" href="/settings?view=letters"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#sliders"/></svg> Data layanan</a>
+          <a class="nav-link" data-workspace-link="faq" href="/settings?view=faq"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#bot"/></svg> FAQ bot</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -61,7 +62,7 @@
       <div class="main-inner">
       {{if eq .Notice "saved"}}<p class="notice" role="status">Perubahan berhasil disimpan.</p>{{else if eq .Notice "deleted"}}<p class="notice" role="status">FAQ berhasil dihapus.</p>{{else if eq .Notice "invalid-letter"}}<p class="form-error" role="alert">Kode, nama, atau daftar persyaratan jenis surat tidak valid.</p>{{else if eq .Notice "invalid-faq"}}<p class="form-error" role="alert">Periksa pertanyaan, kata kunci, kategori, dan jawaban FAQ.</p>{{end}}
 
-      <div class="workspace-view" data-view="letters" id="letters">
+      <div class="workspace-view" data-view="letters" id="letters" {{if eq .View "faq"}}hidden{{end}}>
         <header class="page-header"><div><h1>Data layanan</h1><p class="muted">Kelola jenis surat dan data layanan desa yang tersedia untuk warga melalui WhatsApp bot.</p></div></header>
         <section class="panel management-panel" aria-label="Daftar layanan surat">
           <div class="list-toolbar" data-table-toolbar="letters">
@@ -118,7 +119,7 @@
         </section>
       </div>
 
-      <div class="workspace-view" data-view="faq" id="faq">
+      <div class="workspace-view" data-view="faq" id="faq" {{if ne .View "faq"}}hidden{{end}}>
         <header class="page-header"><div><h1>FAQ bot</h1><p class="muted">
   FAQ aktif menjadi sumber jawaban. AI dapat memahami variasi bahasa
   dan maksud pertanyaan; tanpa AI, bot mencocokkan kata kunci.
@@ -173,5 +174,6 @@
   </div>
   <script defer src="/static/settings-ui.js"></script>
   <script defer src="/static/dashboard-live.js"></script>
+  <script defer src="/static/ornament-motion.js"></script>
 </body>
 </html>

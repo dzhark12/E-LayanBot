@@ -5,7 +5,8 @@
   if (!views.length) return;
 
   const showView = () => {
-    const current = location.hash.toLowerCase() === '#faq' ? 'faq' : 'letters';
+    const params = new URLSearchParams(location.search);
+    const current = params.get('view') === 'faq' ? 'faq' : 'letters';
     document.body.classList.add('settings-ui-ready');
     views.forEach(view => { view.hidden = view.dataset.view !== current; });
     document.querySelectorAll('[data-workspace-link]').forEach(link => {
@@ -16,7 +17,6 @@
     });
     document.title = (current === 'faq' ? 'FAQ bot' : 'Data layanan') + ' · E-LAYAN Desa Sabah Balau';
   };
-  window.addEventListener('hashchange', showView);
   showView();
 
   views.forEach(view => {

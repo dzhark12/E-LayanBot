@@ -30,6 +30,7 @@ type faqSetting struct {
 type settingsPage struct {
 	User    adminUser
 	CSRF    string
+	View    string
 	Letters []letterSetting
 	FAQs    []faqSetting
 	Notice  string
@@ -39,7 +40,11 @@ func (s *Server) settings(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
 	defer cancel()
 	user := currentAdmin(r)
-	page := settingsPage{User: user, CSRF: user.CSRF, Notice: r.URL.Query().Get("notice")}
+	view := r.URL.Query().Get("view")
+	if view != "faq" {
+		view = "letters"
+	}
+	page := settingsPage{User: user, CSRF: user.CSRF, View: view, Notice: r.URL.Query().Get("notice")}
 	letters, err := s.db.QueryContext(ctx, `SELECT kode,nama,array_to_json(syarat)::text,aktif FROM jenis_surat ORDER BY kode`)
 	if err != nil {
 		http.Error(w, "Jenis surat belum dapat dimuat.", http.StatusServiceUnavailable)
@@ -93,7 +98,7 @@ func (s *Server) saveLetterType(w http.ResponseWriter, r *http.Request) {
 	name := strings.TrimSpace(r.FormValue("name"))
 	requirements, err := parseLines(r.FormValue("requirements"), 20, 160, true)
 	if !letterCodePattern.MatchString(code) || utf8.RuneCountInString(name) < 2 || utf8.RuneCountInString(name) > 120 || err != nil {
-		http.Redirect(w, r, "/settings?notice=invalid-letter#letters", http.StatusSeeOther)
+		http.Redirect(w, r, "/settings?notice=invalid-letter&view=letters", http.StatusSeeOther)
 		return
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
@@ -103,7 +108,7 @@ func (s *Server) saveLetterType(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Jenis surat belum dapat disimpan.", http.StatusServiceUnavailable)
 		return
 	}
-	http.Redirect(w, r, "/settings?notice=saved#letters", http.StatusSeeOther)
+	http.Redirect(w, r, "/settings?notice=saved&view=letters", http.StatusSeeOther)
 }
 
 // deleteFAQ menghapus satu FAQ secara permanen. Hanya admin yang sudah masuk
@@ -117,7 +122,7 @@ func (s *Server) deleteFAQ(w http.ResponseWriter, r *http.Request) {
 	}
 	id, err := strconv.ParseInt(strings.TrimSpace(r.FormValue("id")), 10, 64)
 	if err != nil || id < 1 {
-		http.Redirect(w, r, "/settings?notice=invalid-faq#faq", http.StatusSeeOther)
+		http.Redirect(w, r, "/settings?notice=invalid-faq&view=faq", http.StatusSeeOther)
 		return
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
@@ -131,7 +136,7 @@ func (s *Server) deleteFAQ(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	http.Redirect(w, r, "/settings?notice=deleted#faq", http.StatusSeeOther)
+	http.Redirect(w, r, "/settings?notice=deleted&view=faq", http.StatusSeeOther)
 }
 
 func (s *Server) saveFAQ(w http.ResponseWriter, r *http.Request) {
@@ -145,7 +150,7 @@ func (s *Server) saveFAQ(w http.ResponseWriter, r *http.Request) {
 	category := strings.TrimSpace(r.FormValue("category"))
 	keywords, err := parseLines(r.FormValue("keywords"), 20, 60, false)
 	if utf8.RuneCountInString(question) < 3 || utf8.RuneCountInString(question) > 300 || utf8.RuneCountInString(answer) < 3 || utf8.RuneCountInString(answer) > 2000 || utf8.RuneCountInString(category) > 80 || err != nil {
-		http.Redirect(w, r, "/settings?notice=invalid-faq#faq", http.StatusSeeOther)
+			http.Redirect(w, r, "/settings?notice=invalid-faq&view=faq", http.StatusSeeOther)
 		return
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
@@ -154,7 +159,7 @@ func (s *Server) saveFAQ(w http.ResponseWriter, r *http.Request) {
 	if rawID := strings.TrimSpace(r.FormValue("id")); rawID != "" {
 		id, parseErr := strconv.ParseInt(rawID, 10, 64)
 		if parseErr != nil || id < 1 {
-			http.Redirect(w, r, "/settings?notice=invalid-faq#faq", http.StatusSeeOther)
+			http.Redirect(w, r, "/settings?notice=invalid-faq&view=faq", http.StatusSeeOther)
 			return
 		}
 		result, err := s.db.ExecContext(ctx, `UPDATE faq SET pertanyaan=$1,kata_kunci=$2,jawaban=$3,kategori=$4,aktif=$5 WHERE id=$6`, question, keywords, answer, category, active, id)
@@ -170,7 +175,7 @@ func (s *Server) saveFAQ(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "FAQ belum dapat disimpan.", http.StatusServiceUnavailable)
 		return
 	}
-	http.Redirect(w, r, "/settings?notice=saved#faq", http.StatusSeeOther)
+	http.Redirect(w, r, "/settings?notice=saved&view=faq", http.StatusSeeOther)
 }
 
 func parseLines(raw string, maxCount, maxLength int, allowEmpty bool) ([]string, error) {
