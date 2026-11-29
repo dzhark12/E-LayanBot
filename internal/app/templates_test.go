@@ -94,6 +94,30 @@ func TestDashboardTabCountsIgnoreFilter(t *testing.T) {
 	}
 }
 
+func TestDashboardRegionRendersStandalone(t *testing.T) {
+	s := testServer(t)
+	page := dashboardPage{Menunggu: 7, RequestCount: 12, Page: 1, Pages: 1}
+	rec := httptest.NewRecorder()
+	s.render(rec, "dashboard-region", page)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, body: %s", rec.Code, rec.Body.String())
+	}
+	body := rec.Body.String()
+	for _, want := range []string{
+		`data-dashboard-region`,
+		`data-menunggu="7"`,
+		`id="request-list-title"`,
+		`class="stats-disclosure"`,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("region tidak memuat %q", want)
+		}
+	}
+	if strings.Contains(body, "<!doctype html>") {
+		t.Error("region partial tidak boleh memuat dokumen penuh")
+	}
+}
+
 func TestPaginationItemsUseBoundedPageWindow(t *testing.T) {
 	tests := []struct {
 		name    string

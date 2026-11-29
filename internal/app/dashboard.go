@@ -300,6 +300,11 @@ func (s *Server) dashboard(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	rows.Close()
+	w.Header().Set("X-Request-Version", page.RequestVersion)
+	if r.Header.Get("X-Partial") == "1" {
+		s.render(w, "dashboard-region", page)
+		return
+	}
 	s.render(w, "dashboard.html", page)
 }
 
