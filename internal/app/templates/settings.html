@@ -78,7 +78,7 @@
               <thead><tr><th scope="col">KODE</th><th scope="col">JENIS LAYANAN</th><th scope="col">PERSYARATAN DOKUMEN</th><th scope="col">STATUS</th><th scope="col">AKSI</th></tr></thead>
               <tbody>
                 {{range .Letters}}
-                <tr data-record data-active="{{if .Active}}true{{else}}false{{end}}" data-search="{{.Code}} {{.Name}} {{joinLines .Requirements}}">
+                <tr data-record {{if .Hidden}}hidden{{end}} data-active="{{if .Active}}true{{else}}false{{end}}" data-search="{{.Code}} {{.Name}} {{joinLines .Requirements}}">
                   <td class="service-code">{{.Code}}</td>
                   <td><strong>{{.Name}}</strong><small>Administrasi surat Desa Sabah Balau</small></td>
                   <td><div class="tag-list">{{range .Requirements}}<span class="data-tag">{{.}}</span>{{else}}<span class="muted">Belum ada persyaratan</span>{{end}}</div></td>
@@ -129,7 +129,7 @@
           <div class="panel-heading"><div><h2 id="faq-list-title">Daftar FAQ &amp; Respon</h2><p class="muted">Pertanyaan otomatis yang dijawab WhatsApp bot saat kata kunci terdeteksi.</p></div><div class="toolbar-actions"><label class="table-search"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#search"/></svg><input type="search" data-table-search placeholder="Cari pertanyaan, kata kunci..." aria-label="Cari FAQ"></label><button type="button" class="button button-secondary add-faq" data-open-dialog="faq-new"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#plus"/></svg> Tambah FAQ</button></div></div>
           <div class="table-wrap"><table class="admin-table faq-table" data-record-table="faq"><thead><tr><th scope="col">PERTANYAAN &amp; JAWABAN</th><th scope="col">KATA KUNCI TERDETEKSI</th><th scope="col">AKSI</th></tr></thead><tbody>
             {{range .FAQs}}
-            <tr data-record data-active="{{if .Active}}true{{else}}false{{end}}" data-search="{{.Question}} {{.Answer}} {{.Category}} {{joinLines .Keywords}}">
+            <tr data-record {{if .Hidden}}hidden{{end}} data-active="{{if .Active}}true{{else}}false{{end}}" data-search="{{.Question}} {{.Answer}} {{.Category}} {{joinLines .Keywords}}">
               <td><strong class="faq-question">{{.Question}}</strong><p class="faq-answer">{{.Answer}}</p>{{if not .Active}}<span class="inactive-status">Nonaktif</span>{{end}}</td>
               <td><div class="tag-list">{{range .Keywords}}<span class="data-tag">{{.}}</span>{{end}}</div></td>
               <td class="actions-cell"><button type="button" class="table-icon-button" data-open-dialog="faq-edit-{{.ID}}" aria-label="Edit FAQ {{.Question}}" title="Edit FAQ"><svg class="ui-icon"><use href="/static/ui-icons.svg#edit"/></svg></button><button type="button" class="table-icon-button" data-delete-faq="faq-delete-{{.ID}}" aria-label="Hapus FAQ {{.Question}}" title="Hapus FAQ (permanen)"><svg class="ui-icon"><use href="/static/ui-icons.svg#trash"/></svg></button><form id="faq-delete-{{.ID}}" method="post" action="/settings/faq/delete" hidden><input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="id" value="{{.ID}}"></form>
@@ -172,8 +172,8 @@
       </div>
     </main>
   </div>
-  <script defer src="/static/settings-ui.js"></script>
-  <script defer src="/static/dashboard-live.js"></script>
+  <script defer src="/static/settings-ui.js?v=2"></script>
+  <script defer src="/static/dashboard-live.js?v=4"></script>
   <script defer src="/static/ornament-motion.js"></script>
 </body>
 </html>

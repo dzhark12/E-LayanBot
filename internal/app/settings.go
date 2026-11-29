@@ -11,11 +11,14 @@ import (
 	"unicode/utf8"
 )
 
+const settingsPageSize = 10
+
 type letterSetting struct {
 	Code         string
 	Name         string
 	Requirements []string
 	Active       bool
+	Hidden       bool
 }
 
 type faqSetting struct {
@@ -25,6 +28,7 @@ type faqSetting struct {
 	Answer   string
 	Category string
 	Active   bool
+	Hidden   bool
 }
 
 type settingsPage struct {
@@ -58,6 +62,7 @@ func (s *Server) settings(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "Jenis surat belum dapat dimuat.", http.StatusServiceUnavailable)
 			return
 		}
+		item.Hidden = len(page.Letters) >= settingsPageSize
 		page.Letters = append(page.Letters, item)
 	}
 	if err := letters.Err(); err != nil {
@@ -79,6 +84,7 @@ func (s *Server) settings(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "FAQ belum dapat dimuat.", http.StatusServiceUnavailable)
 			return
 		}
+		item.Hidden = len(page.FAQs) >= settingsPageSize
 		page.FAQs = append(page.FAQs, item)
 	}
 	if err := faqs.Err(); err != nil {
@@ -150,7 +156,7 @@ func (s *Server) saveFAQ(w http.ResponseWriter, r *http.Request) {
 	category := strings.TrimSpace(r.FormValue("category"))
 	keywords, err := parseLines(r.FormValue("keywords"), 20, 60, false)
 	if utf8.RuneCountInString(question) < 3 || utf8.RuneCountInString(question) > 300 || utf8.RuneCountInString(answer) < 3 || utf8.RuneCountInString(answer) > 2000 || utf8.RuneCountInString(category) > 80 || err != nil {
-			http.Redirect(w, r, "/settings?notice=invalid-faq&view=faq", http.StatusSeeOther)
+		http.Redirect(w, r, "/settings?notice=invalid-faq&view=faq", http.StatusSeeOther)
 		return
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)

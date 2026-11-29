@@ -4,9 +4,11 @@
   const views = [...document.querySelectorAll('.workspace-view[data-view]')];
   if (!views.length) return;
 
-  const showView = () => {
-    const params = new URLSearchParams(location.search);
-    const current = params.get('view') === 'faq' ? 'faq' : 'letters';
+  const viewFromURL = () => (new URLSearchParams(location.search).get('view') === 'faq' ? 'faq' : 'letters');
+  let currentView = viewFromURL();
+
+  const applyView = (current, { updateURL = false, scroll = false } = {}) => {
+    currentView = current;
     document.body.classList.add('settings-ui-ready');
     views.forEach(view => { view.hidden = view.dataset.view !== current; });
     document.querySelectorAll('[data-workspace-link]').forEach(link => {
@@ -16,8 +18,34 @@
       else link.removeAttribute('aria-current');
     });
     document.title = (current === 'faq' ? 'FAQ bot' : 'Data layanan') + ' · E-LAYAN Desa Sabah Balau';
+    if (updateURL) {
+      const url = new URL(location.href);
+      url.searchParams.set('view', current);
+      url.hash = '';
+      history.pushState({ view: current }, '', url);
+    }
+    if (scroll) window.scrollTo(0, 0);
   };
-  showView();
+
+  applyView(currentView);
+
+  // Pindah Data layanan/FAQ secara client-side agar tidak memuat ulang seluruh komponen.
+  document.querySelectorAll('[data-workspace-link]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = link.dataset.workspaceLink;
+      if (!target) return;
+      event.preventDefault();
+      if (target === currentView) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        return;
+      }
+      applyView(target, { updateURL: true, scroll: true });
+    });
+  });
+
+  window.addEventListener('popstate', () => applyView(viewFromURL(), { scroll: true }));
 
   views.forEach(view => {
     const rows = [...view.querySelectorAll('[data-record]')];
