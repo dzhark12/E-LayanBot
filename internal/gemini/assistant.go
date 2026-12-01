@@ -23,7 +23,7 @@ const (
 	maxQuestionRunes = 400
 	maxAnswerRunes   = 350 // batas panjang balasan WhatsApp yang nyaman
 	maxOutputTokens  = 400
-	maxFactsRunes    = 18000 // batas konteks agar biaya & latensi terkendali (~5–6 ribu token)
+	maxFactsRunes    = 18000 // batas konteks agar biaya & latensi terkendali (~5-6 ribu token)
 
 	// Penanda wajib dari model bila jawaban tidak ada di konteks. Kode
 	// (bukan model) yang memutuskan teks penolakan ke warga.
@@ -69,7 +69,7 @@ func (a *Assistant) Enabled() bool { return a != nil && a.client.Enabled() }
 
 // Answer mengembalikan teks siap kirim ke warga. Selalu mengembalikan
 // jawaban aman (tidak pernah error) agar router tinggal membalas.
-// userKey harus berupa JID/hash — dipakai hanya untuk pembatasan laju.
+// userKey harus berupa JID/hash - dipakai hanya untuk pembatasan laju.
 func (a *Assistant) Answer(ctx context.Context, userKey, question string, facts []Fact) string {
 	question = strings.TrimSpace(question)
 	if utf8.RuneCountInString(question) > maxQuestionRunes {

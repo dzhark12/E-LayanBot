@@ -60,9 +60,8 @@
       </div>
 
       <div class="main-inner">
-      {{if eq .Notice "saved"}}<p class="notice" role="status">Perubahan berhasil disimpan.</p>{{else if eq .Notice "deleted"}}<p class="notice" role="status">FAQ berhasil dihapus.</p>{{else if eq .Notice "invalid-letter"}}<p class="form-error" role="alert">Kode, nama, atau daftar persyaratan jenis surat tidak valid.</p>{{else if eq .Notice "invalid-faq"}}<p class="form-error" role="alert">Periksa pertanyaan, kata kunci, kategori, dan jawaban FAQ.</p>{{end}}
-
       <div class="workspace-view" data-view="letters" id="letters" {{if eq .View "faq"}}hidden{{end}}>
+        {{if and (eq .View "letters") (eq .Notice "saved")}}<p class="notice" role="status" data-flash-notice>Perubahan berhasil disimpan.</p>{{else if and (eq .View "letters") (eq .Notice "invalid-letter")}}<p class="form-error" role="alert" data-flash-notice>Kode, nama, atau daftar persyaratan jenis surat tidak valid.</p>{{end}}
         <header class="page-header"><div><h1>Data layanan</h1><p class="muted">Kelola jenis surat dan data layanan desa yang tersedia untuk warga melalui WhatsApp bot.</p></div></header>
         <section class="panel management-panel" aria-label="Daftar layanan surat">
           <div class="list-toolbar" data-table-toolbar="letters">
@@ -71,7 +70,7 @@
               <button type="button" data-filter="active">Aktif <span class="tab-count" data-count="active">0</span></button>
               <button type="button" data-filter="inactive">Nonaktif <span class="tab-count" data-count="inactive">0</span></button>
             </div>
-            <div class="toolbar-actions"><label class="table-search"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#search"/></svg><input type="search" data-table-search placeholder="Cari layanan surat..." aria-label="Cari layanan surat"></label><button class="button button-secondary" type="button" data-search-trigger><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#search"/></svg> Cari</button><button class="button button-primary new-service" type="button" data-open-dialog="letter-new"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#plus"/></svg><span>Tambah layanan</span></button></div>
+            <div class="toolbar-actions"><label class="table-search"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#search"/></svg><input type="search" data-table-search placeholder="Cari layanan surat..." aria-label="Cari layanan surat"></label><button class="button button-secondary" type="button" data-search-trigger><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#search"/></svg> Cari</button></div>
           </div>
           <div class="table-wrap">
             <table class="admin-table services-table" data-record-table="letters">
@@ -103,7 +102,7 @@
         <div class="tag-editor" data-tag-editor><div class="tag-chips" data-tag-chips></div><input type="text" data-tag-entry placeholder="Tambah syarat..." aria-label="Tambah persyaratan dokumen"><textarea id="requirements-{{.Code}}" name="requirements" rows="3" maxlength="4000" class="tag-source">{{joinLines .Requirements}}</textarea></div>
         <p class="field-hint">Pisahkan dengan koma atau tekan enter untuk menambah dokumen.</p>
       </div>
-      <label class="checkbox-label"><input type="checkbox" name="aktif" {{if .Active}}checked{{end}}> Aktif — layanan tersedia pada bot</label>
+      <label class="checkbox-label"><input type="checkbox" name="aktif" {{if .Active}}checked{{end}}> Aktif - layanan tersedia pada bot</label>
     </div>
     <div class="dialog-footer"><button type="button" class="button button-secondary" data-close-dialog>Batal</button><button class="button button-primary" type="submit">Simpan Perubahan</button></div>
   </form>
@@ -120,6 +119,7 @@
       </div>
 
       <div class="workspace-view" data-view="faq" id="faq" {{if ne .View "faq"}}hidden{{end}}>
+        {{if and (eq .View "faq") (eq .Notice "saved")}}<p class="notice" role="status" data-flash-notice>Perubahan berhasil disimpan.</p>{{else if and (eq .View "faq") (eq .Notice "deleted")}}<p class="notice" role="status" data-flash-notice>FAQ berhasil dihapus.</p>{{else if and (eq .View "faq") (eq .Notice "invalid-faq")}}<p class="form-error" role="alert" data-flash-notice>Periksa pertanyaan, kata kunci, kategori, dan jawaban FAQ.</p>{{end}}
         <header class="page-header"><div><h1>FAQ bot</h1><p class="muted">
   FAQ aktif menjadi sumber jawaban. AI dapat memahami variasi bahasa
   dan maksud pertanyaan; tanpa AI, bot mencocokkan kata kunci.
@@ -150,7 +150,7 @@
       </div>
       <div class="dialog-field"><label for="answer-{{.ID}}">Jawaban</label><textarea id="answer-{{.ID}}" name="answer" rows="4" maxlength="2000" required>{{.Answer}}</textarea></div>
       <div class="dialog-field"><label for="category-{{.ID}}">Kategori</label><input id="category-{{.ID}}" name="category" value="{{.Category}}" maxlength="80"></div>
-      <label class="checkbox-label"><input type="checkbox" name="aktif" {{if .Active}}checked{{end}}> Aktif — bot akan menjawab FAQ ini</label>
+      <label class="checkbox-label"><input type="checkbox" name="aktif" {{if .Active}}checked{{end}}> Aktif - bot akan menjawab FAQ ini</label>
     </div>
     <div class="dialog-footer"><button type="button" class="button button-secondary" data-close-dialog>Batal</button><button class="button button-primary" type="submit">Simpan Perubahan</button></div>
   </form>
@@ -165,14 +165,12 @@
         </section>
       </div>
 
-      <dialog class="edit-dialog" id="letter-new" aria-labelledby="letter-new-title"><div class="dialog-header"><div><p class="eyebrow">PENGELOLAAN LAYANAN</p><h2 id="letter-new-title">Tambah jenis surat</h2></div><button type="button" class="dialog-close" data-close-dialog aria-label="Tutup">×</button></div><form method="post" action="/settings/letter" class="stack-form dialog-form"><input type="hidden" name="csrf" value="{{.CSRF}}"><label for="new-code">Kode <small>2 huruf</small></label><input id="new-code" name="code" maxlength="2" pattern="[A-Za-z]{2}" required><label for="new-name">Nama surat</label><input id="new-name" name="name" maxlength="120" required><label for="new-requirements">Persyaratan <small>satu per baris</small></label><textarea id="new-requirements" name="requirements" rows="5" maxlength="4000"></textarea><label class="checkbox-label"><input type="checkbox" name="aktif" checked> Tampilkan pada bot</label><div class="dialog-footer"><button type="button" class="button button-secondary" data-close-dialog>Batal</button><button class="button button-primary" type="submit">Tambah jenis surat</button></div></form></dialog>
-
       <dialog class="edit-dialog" id="faq-new" aria-labelledby="faq-new-title"><div class="dialog-header"><div><p class="eyebrow">PENGELOLAAN FAQ</p><h2 id="faq-new-title">Tambah FAQ</h2></div><button type="button" class="dialog-close" data-close-dialog aria-label="Tutup">×</button></div><form method="post" action="/settings/faq" class="stack-form dialog-form"><input type="hidden" name="csrf" value="{{.CSRF}}"><label for="new-question">Pertanyaan</label><input id="new-question" name="question" maxlength="300" required><label for="new-keywords">Kata kunci <small>satu per baris</small></label><textarea id="new-keywords" name="keywords" rows="3" maxlength="1400" required></textarea><label for="new-answer">Jawaban</label><textarea id="new-answer" name="answer" rows="5" maxlength="2000" required></textarea><label for="new-category">Kategori</label><input id="new-category" name="category" maxlength="80"><label class="checkbox-label"><input type="checkbox" name="aktif" checked> Aktif</label><div class="dialog-footer"><button type="button" class="button button-secondary" data-close-dialog>Batal</button><button class="button button-primary" type="submit">Tambah FAQ</button></div></form></dialog>
-      <footer class="page-footer">E-LAYAN Desa Sabah Balau <span>•</span> Layanan administrasi warga</footer>
+      <footer class="page-footer"><strong>E-LAYAN Desa Sabah Balau</strong> · Layanan administrasi warga</footer>
       </div>
     </main>
   </div>
-  <script defer src="/static/settings-ui.js?v=2"></script>
+  <script defer src="/static/settings-ui.js?v=3"></script>
   <script defer src="/static/dashboard-live.js?v=4"></script>
   <script defer src="/static/ornament-motion.js"></script>
 </body>

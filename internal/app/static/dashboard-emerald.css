@@ -1,4 +1,4 @@
-/* E-LAYAN — Tampilan Permohonan (Emerald + Siger + Network)
+/* E-LAYAN - Tampilan Permohonan (Emerald + Siger + Network)
    Dimuat khusus pada halaman dashboard (/), setelah type-scale.css.
    Mempertahankan semua route, form GET/POST, CSRF, dan polling versi. */
 
@@ -13,7 +13,7 @@
   --em-ink: #16241d;
   --em-muted: #58665e;
   --em-line: #dfe7e1;
-  --em-row-line: #edf2ee;
+  --em-row-line: #dce5df;
   --em-green: #16503a;
   --em-green-deep: #103d2c;
   --em-green-soft: #dff1e6;
@@ -331,7 +331,7 @@
 .dashboard-emerald .main-inner {
   position: relative;
   z-index: 2;
-  max-width: 1320px;
+  max-width: none;
   width: 100%;
   flex: 1;
   display: flex;
@@ -374,8 +374,8 @@
   top: 0;
   width: 175px;
   height: auto;
-  opacity: 0.28;
-  filter: saturate(1) contrast(1.12);
+  opacity: 0.33;
+  filter: saturate(1) contrast(1.16);
 }
 
 .dashboard-emerald .canvas-corner-left,
@@ -798,14 +798,14 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0;
-  border-right: 0;
-  border-bottom: 1px solid var(--em-row-line);
+  border-right: 1px solid var(--em-row-line);
+  border-bottom: 1px solid var(--em-line);
 }
 
 .dashboard-emerald .request-table tbody td {
   height: 68px;
   padding: 12px 16px;
-  border-right: 0;
+  border-right: 1px solid var(--em-row-line);
   border-top: 1px solid var(--em-row-line);
   color: #2f3e36;
   font-size: 13px;
@@ -819,7 +819,9 @@
 
 .dashboard-emerald .request-table th:last-child,
 .dashboard-emerald .request-table td:last-child {
-  padding-right: 24px;
+  padding-right: 16px;
+  padding-left: 16px;
+  border-right: 0;
 }
 
 .dashboard-emerald .request-table th:nth-child(1) {
@@ -836,10 +838,10 @@
 }
 .dashboard-emerald .request-table th:nth-child(5) {
   width: 12%;
-  text-align: right;
+  text-align: center;
 }
 .dashboard-emerald .request-table td:nth-child(5) {
-  text-align: right;
+  text-align: center;
 }
 
 .dashboard-emerald .request-table tbody tr:hover {
@@ -1253,6 +1255,14 @@
   .dashboard-emerald .table-wrap {
     overflow: visible;
   }
+  .dashboard-emerald.settings-page .management-panel .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
   .dashboard-emerald .request-panel .table-wrap .request-table,
   .dashboard-emerald .request-table tbody,
   .dashboard-emerald .request-table tr,
@@ -1307,8 +1317,8 @@
     grid-area: action;
     padding-right: 0;
     align-self: center;
-    justify-self: end;
-    text-align: right;
+    justify-self: center;
+    text-align: center;
   }
   .dashboard-emerald .summary-text {
     -webkit-line-clamp: 2;
@@ -1326,7 +1336,7 @@
   .dashboard-emerald .canvas-corner-left,
   .dashboard-emerald .canvas-corner-right {
     width: 120px;
-    opacity: 0.1;
+    opacity: 0.16;
   }
   .dashboard-emerald .canvas-top-siger {
     width: 150px;

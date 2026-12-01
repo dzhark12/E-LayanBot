@@ -198,15 +198,17 @@
 .settings-page .table-search .ui-icon{position:absolute;left:13px;width:17px;height:17px;pointer-events:none}
 .settings-page .table-search input{width:100%;min-height:40px;padding:9px 12px 9px 37px;border:1px solid var(--figma-border);border-radius:8px;background:#fcf9f8;color:#111827;font:inherit;font-size:12px}
 .settings-page .table-search input::placeholder{color:#98a2b3}
-.settings-page .new-service{white-space:nowrap}
-.settings-page .new-service .ui-icon,.settings-page .add-faq .ui-icon{width:14px;height:14px}
+.settings-page .add-faq .ui-icon{width:14px;height:14px}
+.settings-page .list-toolbar[data-table-toolbar="letters"] .toolbar-actions{flex:1;max-width:560px}
+.settings-page .list-toolbar[data-table-toolbar="letters"] .table-search{flex:1;width:auto}
 .settings-page .services-table{min-width:750px}
 .settings-page .services-table th:nth-child(1){width:13.5%}
 .settings-page .services-table th:nth-child(2){width:26.5%}
-.settings-page .services-table th:nth-child(3){width:35.5%}
-.settings-page .services-table th:nth-child(4){width:12%}
+.settings-page .services-table th:nth-child(3){width:33.5%}
+.settings-page .services-table th:nth-child(4){width:14%}
 .settings-page .services-table th:nth-child(5){width:12.5%;text-align:center}
 .settings-page .services-table td:nth-child(5){text-align:center}
+.settings-page .services-table td:nth-child(4){padding-right:12px;padding-left:12px}
 .settings-page .services-table tbody tr{min-height:85px}
 .settings-page .services-table td{height:85px;padding:14px 24px}
 .settings-page .services-table .service-code{color:#176442;font-size:13px;font-weight:750;white-space:nowrap}
@@ -225,6 +227,8 @@
 .settings-page .faq-table th:nth-child(2){width:27%}
 .settings-page .faq-table th:nth-child(3){width:12.5%;text-align:center}
 .settings-page .faq-table td:nth-child(3){text-align:center}
+.settings-page .faq-table th:not(:last-child),.settings-page .faq-table td:not(:last-child){border-right:1px solid #d6e0d9}
+.settings-page .faq-table thead th{border-top:1px solid #cbd7cf;border-bottom:1px solid #d6e0d9}
 .settings-page .faq-table td{height:96px;padding:16px 24px;vertical-align:top}
 .settings-page .faq-table td:last-child{padding-top:20px}
 .settings-page .faq-table .faq-question{display:block;font-size:13px!important;line-height:20px}
@@ -319,7 +323,6 @@
 @media(max-width:1200px){
   .settings-page .list-toolbar{flex-wrap:wrap}
   .settings-page .toolbar-actions{flex:1}
-  .settings-page .new-service span{display:none}
 }
 @media(max-width:1023px){
   .login-page .login-split{flex-direction:column}
@@ -381,7 +384,6 @@
   .settings-page .inline-tabs{gap:18px;width:100%}
   .settings-page .toolbar-actions{flex-wrap:wrap;width:100%;justify-content:flex-start}
   .settings-page .table-search{flex:1;width:180px}
-  .settings-page .new-service span{display:inline}
   .settings-page .panel-heading{flex-direction:column;align-items:stretch}
   .settings-page .panel-heading .table-search{flex:1;width:180px}
   .settings-page .panel-heading .toolbar-actions{width:100%}

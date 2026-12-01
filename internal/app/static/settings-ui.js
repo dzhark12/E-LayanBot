@@ -8,6 +8,7 @@
   let currentView = viewFromURL();
 
   const applyView = (current, { updateURL = false, scroll = false } = {}) => {
+    if (current !== currentView) document.querySelector('[data-flash-notice]')?.remove();
     currentView = current;
     document.body.classList.add('settings-ui-ready');
     views.forEach(view => { view.hidden = view.dataset.view !== current; });
@@ -28,6 +29,14 @@
   };
 
   applyView(currentView);
+
+  const pageURL = new URL(location.href);
+  if (pageURL.searchParams.has('notice')) {
+    pageURL.searchParams.delete('notice');
+    history.replaceState(history.state, '', pageURL);
+  }
+  const flashNotice = document.querySelector('[data-flash-notice]');
+  if (flashNotice) window.setTimeout(() => flashNotice.remove(), 5000);
 
   // Pindah Data layanan/FAQ secara client-side agar tidak memuat ulang seluruh komponen.
   document.querySelectorAll('[data-workspace-link]').forEach(link => {
