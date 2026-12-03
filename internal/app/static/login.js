@@ -1,4 +1,4 @@
-// E-LAYAN — interaksi halaman login.
+// E-LAYAN - interaksi halaman login.
 // Sengaja dipisah dari login.html: skrip inline dan atribut onclick bisa diblokir
 // oleh header Content-Security-Policy (script-src 'self'), file eksternal tidak.
 (function () {

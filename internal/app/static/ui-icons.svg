@@ -13,5 +13,7 @@
 <symbol id="paperclip" viewBox="0 0 24 24"><path d="m20 11.5-8.7 8.7a5 5 0 0 1-7.1-7.1l10.5-10.5a3.5 3.5 0 0 1 5 5L9.2 18.1a2 2 0 0 1-2.8-2.8L15.5 6"/></symbol>
 <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5h.01"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="chart-bars" viewBox="0 0 24 24"><path d="M4 19.5h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
 </svg>
 

@@ -45,6 +45,22 @@ func New(db *sql.DB, cfg config.Config, files *storage.Local) (*Server, error) {
 			wib := time.FixedZone("WIB", 7*60*60)
 			return t.In(wib).Format("02 Jan 2006, 15:04")
 		},
+		"shortDate": func(t time.Time) string {
+			wib := time.FixedZone("WIB", 7*60*60)
+			now := time.Now().In(wib)
+			local := t.In(wib)
+			y1, m1, d1 := now.Date()
+			y2, m2, d2 := local.Date()
+			if y1 == y2 && m1 == m2 && d1 == d2 {
+				return "Hari ini, " + local.Format("15.04")
+			}
+			yesterday := now.AddDate(0, 0, -1)
+			y3, m3, d3 := yesterday.Date()
+			if y3 == y2 && m3 == m2 && d3 == d2 {
+				return "Kemarin, " + local.Format("15.04")
+			}
+			return local.Format("02 Jan 2006, 15.04")
+		},
 		"statusClass": func(status string) string {
 			switch status {
 			case "Menunggu":
@@ -61,6 +77,18 @@ func New(db *sql.DB, cfg config.Config, files *storage.Local) (*Server, error) {
 		},
 		"statusSelected": func(opt, curr domain.Status) bool {
 			return opt == curr
+		},
+		"displayAdminName": func(username string) string {
+			if strings.EqualFold(strings.TrimSpace(username), "admin") || strings.TrimSpace(username) == "" {
+				return "Admin Desa"
+			}
+			return username
+		},
+		"displayAdminRole": func(role string) string {
+			if strings.EqualFold(strings.TrimSpace(role), "admin") || strings.TrimSpace(role) == "" {
+				return "Administrator"
+			}
+			return role
 		},
 		"add":       func(a, b int) int { return a + b },
 		"sub":       func(a, b int) int { return a - b },

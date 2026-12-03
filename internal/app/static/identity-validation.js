@@ -89,7 +89,7 @@
       field.type = "text";
       field.inputMode = "text";
       field.removeAttribute("pattern");
-      field.placeholder = "Opsional — boleh kosong, huruf, atau angka";
+      field.placeholder = "Opsional - boleh kosong, huruf, atau angka";
     }
     return field;
   });

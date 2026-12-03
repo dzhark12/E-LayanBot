@@ -9,18 +9,60 @@
   <link rel="stylesheet" href="/static/identity-validation.css">
   <link rel="stylesheet" href="/static/type-scale.css">
   <link rel="stylesheet" href="/static/target-letter-detail.css">
+  <link rel="stylesheet" href="/static/dashboard-emerald.css">
   <script defer src="/static/lightbox.js"></script>
   <script defer src="/static/letter-figma-layout.js"></script>
+  <script defer src="/static/dashboard-live.js?v=4"></script>
+  <script defer src="/static/ornament-motion.js"></script>
 </head>
-<body class="admin-page detail-page figma-letter-detail figma-regenerate-surat">
+<body class="admin-page detail-page figma-letter-detail figma-regenerate-surat dashboard-emerald">
   <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="/" aria-label="E-LAYAN Desa Sabah Balau"><span><strong>E-LAYAN</strong><small>DESA SABAH BALAU</small></span></a>
-      <p class="nav-label">MENU UTAMA</p><nav aria-label="Menu utama"><a class="nav-link active" href="/" aria-current="page"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#file"/></svg> Permohonan</a><a class="nav-link" href="/settings#letters"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#sliders"/></svg> Data layanan</a><a class="nav-link" href="/settings#faq"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#bot"/></svg> FAQ bot</a></nav>
-      <div class="sidebar-bottom"><div class="help-card"><span class="help-icon" aria-hidden="true">i</span><div><strong>Butuh bantuan?</strong><small>Hubungi koordinator sistem desa.</small></div></div><div class="account-row"><span class="avatar" aria-hidden="true">{{printf "%.1s" .User.Username}}</span><span class="account-name"><strong>{{.User.Username}}</strong><small>{{.User.Role}}</small></span><form method="post" action="/logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="icon-button" type="submit" aria-label="Keluar"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#logout"/></svg></button></form></div></div>
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-header-row">
+        <a class="brand" href="/" aria-label="E-LAYAN Desa Sabah Balau">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span><strong>E-LAYAN</strong><small>DESA SABAH BALAU</small></span>
+        </a>
+        <button class="mobile-menu-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar-nav-panel" aria-label="Buka menu">
+          <svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#menu"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-nav-wrap" id="sidebar-nav-panel">
+        <p class="nav-label">Menu utama</p>
+        <nav aria-label="Menu utama">
+          <a class="nav-link active" href="/" aria-current="page"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#file"/></svg> Permohonan</a>
+          <a class="nav-link" href="/settings?view=letters"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#sliders"/></svg> Data layanan</a>
+          <a class="nav-link" href="/settings?view=faq"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#bot"/></svg> FAQ bot</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="account-row">
+            <span class="avatar" aria-hidden="true">{{printf "%.1s" (displayAdminName .User.Username)}}</span>
+            <span class="account-name"><strong>{{displayAdminName .User.Username}}</strong><small>{{displayAdminRole .User.Role}}</small></span>
+            <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="icon-button" type="submit" aria-label="Keluar dari akun"><svg class="ui-icon" aria-hidden="true"><use href="/static/ui-icons.svg#logout"/></svg></button></form>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-siger" aria-hidden="true">
+        <div class="siger-tapis-band"></div>
+      </div>
     </aside>
 
     <main class="main-content">
+      <div class="canvas-top-corners" aria-hidden="true">
+        <img class="canvas-corner-left" src="/static/img/pinggiran-gajah.png" alt="">
+        <img class="canvas-corner-right" src="/static/img/pinggiran-gajah.png" alt="">
+      </div>
+      <div class="canvas-network-art" aria-hidden="true">
+        <img class="canvas-network-waves" src="/static/img/network-home-surat.svg" alt="">
+        <img class="canvas-art-envelope" src="/static/img/envelope-surat.png" alt="">
+        <img class="canvas-art-chat" src="/static/img/chat-whatsapp.png" alt="">
+        <img class="canvas-art-chat-far" src="/static/img/chat-whatsapp.png" alt="">
+      </div>
+
+      <div class="main-inner">
       <div class="breadcrumb"><a href="/requests/{{.Request.ID}}">← Kembali ke {{.Request.Kode}}</a></div>
       <header class="detail-header regenerate-request-header"><div><h1>Generate Ulang Data Surat</h1><p class="muted">{{.Request.Kode}} · {{.Request.JenisNama}}</p></div></header>
       {{if eq .Notice "identity-saved"}}<p class="notice" role="status">Data surat tersimpan.</p>{{else if eq .Notice "identity-error"}}<p class="form-error" role="alert">Periksa kembali format data, tanggal, dan NIK (16 digit).</p>{{else if eq .Notice "letter-fields-required"}}<p class="form-error" role="alert">Lengkapi semua data yang diperlukan pada formulir surat sebelum menyimpan.</p>{{end}}
@@ -57,7 +99,8 @@
         </div>
       </div>
 
-      <footer class="page-footer">E-LAYAN Desa Sabah Balau <span>·</span> Layanan administrasi warga</footer>
+      <footer class="page-footer"><strong>E-LAYAN Desa Sabah Balau</strong> · Layanan administrasi warga</footer>
+      </div>
     </main>
   </div>
 </body>

@@ -7,8 +7,9 @@
   <link rel="stylesheet" href="/static/app.css">
   <link rel="stylesheet" href="/static/figma-ui.css">
   <link rel="stylesheet" href="/static/type-scale.css">
+  <link rel="stylesheet" href="/static/dashboard-emerald.css">
 </head>
-<body class="login-page">
+<body class="login-page login-emerald">
   <!-- Kumpulan ikon SVG (tidak butuh internet / font Google). Dipakai lewat <use href="#i-..."> -->
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
     <symbol id="i-landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol>
@@ -98,10 +99,18 @@
           </div>
         </div>
       </div>
+
+      <div class="login-ornament" aria-hidden="true">
+        <div class="siger-tapis-band"></div>
+      </div>
     </div>
 
     <!-- RIGHT COLUMN: Login Card -->
     <div class="login-card-wrapper">
+      <div class="login-top-corners" aria-hidden="true">
+        <img class="canvas-corner-left" src="/static/img/pinggiran-gajah.png" alt="">
+        <img class="canvas-corner-right" src="/static/img/pinggiran-gajah.png" alt="">
+      </div>
       <!-- System Status Bar (Desktop) -->
       <div class="login-status-bar">
         <div class="status-badge">
@@ -237,5 +246,6 @@
   </main>
 
   <script src="/static/login.js"></script>
+  <script src="/static/ornament-motion.js"></script>
 </body>
 </html>

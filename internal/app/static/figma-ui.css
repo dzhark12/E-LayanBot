@@ -55,7 +55,7 @@
 .dashboard-page .search-form .button{flex:none;min-width:62px}
 .dashboard-page .filter-tabs{display:flex;gap:24px;min-height:50px;align-items:stretch;overflow-x:auto;padding:0 24px;background:#fff;border-top:1px solid var(--figma-border);border-bottom:1px solid var(--figma-border);scrollbar-width:thin}
 .dashboard-page .filter-tabs a{display:inline-flex;align-items:center;gap:8px;padding:13px 0 12px;font-size:12px;line-height:20px;font-weight:500;color:#4b5563}
-.dashboard-page .filter-tabs a.selected,.dashboard-page .filter-tabs a:hover{color:#1e5b3a;font-weight:700}
+.dashboard-page .filter-tabs a.selected,.dashboard-page .filter-tabs a:hover{color:#1e5b3a}
 .dashboard-page .filter-tabs a.selected:after{height:2px;background:#1e5b3a}
 .admin-page .tab-count{display:inline-grid;min-width:20px;height:20px;padding:0 5px;place-items:center;border-radius:999px;background:#f3f4f6;color:#667085;font-size:11px;font-weight:650}
 .admin-page .selected>.tab-count{background:#e8f3ee;color:#176442}
@@ -113,8 +113,7 @@
 .dashboard-page .stats-disclosure summary:focus-visible{outline:3px solid #d9eadf;outline-offset:2px}
 .dashboard-page .stats-disclosure summary::-webkit-details-marker{display:none}
 .dashboard-page .stats-disclosure .stats-grid{text-align:left;margin:12px 0 20px;gap:12px}
-.dashboard-page .stats-disclosure .stat-card{justify-content:space-between;min-height:108px;padding:18px 20px;border-radius:12px;color:var(--ink);text-align:left;text-decoration:none;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
-.dashboard-page .stats-disclosure .stat-card:hover{border-color:#afc8b8;box-shadow:0 8px 18px rgba(23,86,60,.08);transform:translateY(-1px)}
+.dashboard-page .stats-disclosure .stat-card{justify-content:space-between;min-height:108px;padding:18px 20px;border-radius:12px;color:var(--ink);text-align:left;text-decoration:none}
 .dashboard-page .stats-disclosure .stat-card:focus-visible{outline:3px solid #d9eadf;outline-offset:2px}
 .dashboard-page .stats-disclosure .stat-card p{margin:0;color:#526158;font-size:12px;font-weight:600}
 .dashboard-page .stats-disclosure .stat-card strong{margin:2px 0;color:#183f2d;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
@@ -187,7 +186,7 @@
   .rating-panel { grid-template-columns: 1fr; gap: 14px; padding: 15px; }
 }
 
-/* Data layanan dan FAQ - dua tampilan berdasarkan URL #letters atau #faq */
+/* Data layanan dan FAQ - dua tampilan berdasarkan parameter URL ?view=letters|faq */
 .settings-page .management-panel{margin:0;overflow:hidden}
 .settings-page .list-toolbar{min-height:86px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:14px}
 .settings-page .inline-tabs{flex:none;display:flex;align-items:center;gap:32px;padding:0;border:0;min-height:38px;overflow-x:auto;white-space:nowrap}
@@ -199,15 +198,17 @@
 .settings-page .table-search .ui-icon{position:absolute;left:13px;width:17px;height:17px;pointer-events:none}
 .settings-page .table-search input{width:100%;min-height:40px;padding:9px 12px 9px 37px;border:1px solid var(--figma-border);border-radius:8px;background:#fcf9f8;color:#111827;font:inherit;font-size:12px}
 .settings-page .table-search input::placeholder{color:#98a2b3}
-.settings-page .new-service{white-space:nowrap}
-.settings-page .new-service .ui-icon,.settings-page .add-faq .ui-icon{width:14px;height:14px}
+.settings-page .add-faq .ui-icon{width:14px;height:14px}
+.settings-page .list-toolbar[data-table-toolbar="letters"] .toolbar-actions{flex:1;max-width:560px}
+.settings-page .list-toolbar[data-table-toolbar="letters"] .table-search{flex:1;width:auto}
 .settings-page .services-table{min-width:750px}
 .settings-page .services-table th:nth-child(1){width:13.5%}
 .settings-page .services-table th:nth-child(2){width:26.5%}
-.settings-page .services-table th:nth-child(3){width:35.5%}
-.settings-page .services-table th:nth-child(4){width:12%}
+.settings-page .services-table th:nth-child(3){width:33.5%}
+.settings-page .services-table th:nth-child(4){width:14%}
 .settings-page .services-table th:nth-child(5){width:12.5%;text-align:center}
 .settings-page .services-table td:nth-child(5){text-align:center}
+.settings-page .services-table td:nth-child(4){padding-right:12px;padding-left:12px}
 .settings-page .services-table tbody tr{min-height:85px}
 .settings-page .services-table td{height:85px;padding:14px 24px}
 .settings-page .services-table .service-code{color:#176442;font-size:13px;font-weight:750;white-space:nowrap}
@@ -226,6 +227,8 @@
 .settings-page .faq-table th:nth-child(2){width:27%}
 .settings-page .faq-table th:nth-child(3){width:12.5%;text-align:center}
 .settings-page .faq-table td:nth-child(3){text-align:center}
+.settings-page .faq-table th:not(:last-child),.settings-page .faq-table td:not(:last-child){border-right:1px solid #d6e0d9}
+.settings-page .faq-table thead th{border-top:1px solid #cbd7cf;border-bottom:1px solid #d6e0d9}
 .settings-page .faq-table td{height:96px;padding:16px 24px;vertical-align:top}
 .settings-page .faq-table td:last-child{padding-top:20px}
 .settings-page .faq-table .faq-question{display:block;font-size:13px!important;line-height:20px}
@@ -236,9 +239,6 @@
 .settings-page .panel-heading .table-search{width:255px}
 .settings-page .panel-heading .add-faq{color:#17563c;background:#fff;white-space:nowrap}
 .settings-page .empty-filter{padding:24px;text-align:center;color:#667085}
-.settings-page .workspace-view{scroll-margin-top:24px}
-.settings-page .workspace-view+.workspace-view{margin-top:48px}
-.settings-ui-ready .workspace-view+.workspace-view{margin-top:0}
 
 /* Modal formulir: mempertahankan 100% field/action backend */
 .settings-page .edit-dialog{position:fixed;inset:0;margin:auto;width:min(520px,calc(100vw - 30px));max-width:520px;max-height:min(88vh,850px);overflow-y:auto;padding:0;border:1px solid #e5e7eb;border-radius:16px;background:#fff;color:#111827;box-shadow:0 24px 65px rgba(18,31,23,.23)}
@@ -328,7 +328,6 @@
 @media(max-width:1200px){
   .settings-page .list-toolbar{flex-wrap:wrap}
   .settings-page .toolbar-actions{flex:1}
-  .settings-page .new-service span{display:none}
 }
 @media(max-width:1023px){
   .login-page .login-split{flex-direction:column}
@@ -390,7 +389,6 @@
   .settings-page .inline-tabs{gap:18px;width:100%}
   .settings-page .toolbar-actions{flex-wrap:wrap;width:100%;justify-content:flex-start}
   .settings-page .table-search{flex:1;width:180px}
-  .settings-page .new-service span{display:inline}
   .settings-page .panel-heading{flex-direction:column;align-items:stretch}
   .settings-page .panel-heading .table-search{flex:1;width:180px}
   .settings-page .panel-heading .toolbar-actions{width:100%}
