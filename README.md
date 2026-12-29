@@ -24,6 +24,9 @@ E-LAYAN adalah aplikasi purwarupa (*minimum viable product*) untuk mendigitalkan
 - [Pengembang](#pengembang)
 - [Laporan Akhir Kelompok 2 - Sabah Balau](Dokum%20Akhir%20Kelompok%202%20Kapsel)
 
+## Video
+- [![Tonton Video Demo]](https://youtu.be/8Ioju0l4YUE)
+
 ## Gambaran Sistem
 
 Sistem terdiri atas tiga layanan yang dijalankan bersama menggunakan Docker Compose, yaitu basis data PostgreSQL (`db`), server yang melayani dashboard dan API (`app`), serta bot WhatsApp (`bot`). Bot tidak mengakses basis data secara langsung. Seluruh permintaannya melewati API server dengan autentikasi *Bearer token*, sehingga aturan validasi dan keamanan terpusat di satu tempat.
