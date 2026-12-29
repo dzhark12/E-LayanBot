@@ -22,7 +22,7 @@ E-LAYAN adalah aplikasi purwarupa (*minimum viable product*) untuk mendigitalkan
 - [Keamanan dan Pengelolaan Data](#keamanan-dan-pengelolaan-data)
 - [Batasan dan Pengembangan Selanjutnya](#batasan-dan-pengembangan-selanjutnya)
 - [Pengembang](#pengembang)
-- [Laporan Akhir](K2_SABAH BALAU_LAPORAN AKHIR.pdf)
+- [Laporan Akhir Kelompok 2 - Sabah Balau](Dokum%20Akhir%20Kelompok%202%20Kapsel/K2_SABAH%20BALAU_LAPORAN%20AKHIR.pdf)
 
 ## Gambaran Sistem
 
