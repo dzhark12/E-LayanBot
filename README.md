@@ -25,7 +25,7 @@ E-LAYAN adalah aplikasi purwarupa (*minimum viable product*) untuk mendigitalkan
 - [Laporan Akhir Kelompok 2 - Sabah Balau](Dokum%20Akhir%20Kelompok%202%20Kapsel)
 
 ## Video
-- [![Tonton Video Demo]](https://youtu.be/8Ioju0l4YUE)
+- [Tonton Video Demo](https://youtu.be/8Ioju0l4YUE)
 
 ## Gambaran Sistem
 
